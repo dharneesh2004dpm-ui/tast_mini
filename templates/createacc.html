@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp Page</title>
+    <link rel="stylesheet" href="../static/CSS.css">
+    
+</head>
+<body>
+    <div id="a">
+        <h1>SignUp Page</h1>
+        <p>Welcome to our page please fill your details</p>
+        <form action="/create" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="Name" name="rname" required><br><br>
+            <input type="number" placeholder="Phone" name="rphone" required><br><br>
+            <input type="email" placeholder="Mail id" name="rmail" required><br><br>
+            <input type="password" placeholder="Password" name="rpassword" required><br><br>
+            <input id="loginbox" type="submit" value="SignUp"><br><br>
+            <button id="create" type="button"><a href="/login" id="create">I already have an account</a></button>
+        </form>
+    </div>
+</body>
+</html>

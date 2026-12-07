@@ -1,0 +1,5 @@
+       div{text-align: center;}
+        #loginbox{ background-color: blue; color: white;border: blue;}
+        #create,input{width: 170px; border-radius: 5px; }
+        #create,a{border-color: blue; background-color: white;color: blue;
+        text-decoration: none;}

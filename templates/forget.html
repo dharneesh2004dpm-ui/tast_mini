@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <link rel="stylesheet" href="../static/CSS.css">
+</head>
+<body>
+    <div>
+        <h1>Forgot Password</h1>
+        {% if msg %}
+            <p style="color: green;">{{ msg }}</p>
+        {% endif %}
+        <form action="/forget" method="POST">
+            {% csrf_token %}
+            <input type="number" placeholder="phone" name="fphone" value="{{ phone|default:'' }}" required><br><br>
+            <input type="password" placeholder="new Password" name="newpassword"><br><br>
+            <input type="submit" value="Submit"><br><br>
+            <a href="/create">I don't have an account click here</a><br><br>
+            <a href="/login">go back to login click here</a>
+        </form>
+    </div>
+</body>
+</html>

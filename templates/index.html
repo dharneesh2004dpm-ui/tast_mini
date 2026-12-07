@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="{% static 'CSS.css' %}">
+</head>
+<body>
+    <div>
+        <h1>Login Page</h1>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        {% if msg %}
+            <p style="color: green;">{{ msg }}</p>
+        {% endif %}
+
+        <form action="/welcome" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="phone" name="userphone" required><br><br>
+            <input type="password" placeholder="Password" name="Password" required><br><br>
+            <input id="loginbox" type="submit" value="Log in"><br><br>
+            <a href="/forget">Forgot Password?</a><br><br><br><br>
+        </form>
+        <div>
+            <button id="create" type="button"><a href="/create" id="create">Create new account</a></button>
+        </div>
+    </div>
+</body>
+</html>
